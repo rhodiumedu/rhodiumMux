@@ -1,7 +1,7 @@
-# bare-mux
+# rh-bare
 **this is deprecated and will no longer be recieving updates, please use [proxy-transports](https://github.com/MercuryWorkshop/proxy-transports) instead**
 
-<a href="https://www.npmjs.com/package/@mercuryworkshop/bare-mux"><img src="https://img.shields.io/npm/v/@mercuryworkshop/bare-mux.svg?maxAge=3600" alt="npm version" /></a>
+<a href="https://www.npmjs.com/package/@mercuryworkshop/rh-bare"><img src="https://img.shields.io/npm/v/@mercuryworkshop/rh-bare.svg?maxAge=3600" alt="npm version" /></a>
 
 A system for managing http transports in a project such as [Ultraviolet](https://github.com/Titaniumnetwork-dev/Ultraviolet) and [rhodiumPX](https://github.com/MercuryWorkshop/rhodiumPX).
 
@@ -44,36 +44,36 @@ A guide to making a transport can be found [here](./documentation/Transport.md).
 
 A guide for updating from v1 to v2 can be found [here](./documentation/Upgrading.md).
 
-### Older bare-mux versions
+### Older rh-bare versions
 
-Starting from v2, bare-mux uses [SharedWorkers](https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker) to provide stability and improve on resource usage.
+Starting from v2, rh-bare uses [SharedWorkers](https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker) to provide stability and improve on resource usage.
 
-If you operate using an older bare-mux, we encourage you to update.
+If you operate using an older rh-bare, we encourage you to update.
 
-If you're too lazy to do either of the above, you can install an outdated and unsupported version of bare-mux.
+If you're too lazy to do either of the above, you can install an outdated and unsupported version of rh-bare.
 
 ```sh
-npm install @mercuryworkshop/bare-mux@1
+npm install @mercuryworkshop/rh-bare@1
 ```
 
 ## Usage
 Examples of transports include [EpoxyTransport](https://github.com/MercuryWorkshop/EpoxyTransport), [CurlTransport](https://github.com/MercuryWorkshop/CurlTransport), and [Bare-Client](https://github.com/MercuryWorkshop/Bare-as-module3).
 
-Here is an example of using bare-mux:
+Here is an example of using rh-bare:
 ```js
 /// As an end-user
-import { RHmuxConnection } from "@mercuryworkshop/bare-mux";
-const conn = new RHmuxConnection("/bare-mux/worker.js");
+import { RHmuxConnection } from "@mercuryworkshop/rh-bare";
+const conn = new RHmuxConnection("/rh-bare/worker.js");
 // Set Bare-Client transport
-await conn.setTransport("/path/to/transport/index.mjs", ["arg1", { wisp: "wss://wisp.mercurywork.shop" }, "arg3"]);
+await conn.setRhTransport("/path/to/transport/index.mjs", ["arg1", { wisp: "wss://wisp.mercurywork.shop" }, "arg3"]);
 // Epoxy Client as an example
-await conn.setTransport("/epoxy/index.mjs", [{ wisp: "wss://wisp.mercurywork.shop/" }]);
+await conn.setRhTransport("/epoxy/index.mjs", [{ wisp: "wss://wisp.mercurywork.shop/" }]);
 ```
 
 ```js
 /// As a proxy developer
-import { BareClient } from "@mercuryworkshop/bare-mux";
-const client = new BareClient();
+import { Rhbare } from "@mercuryworkshop/rh-bare";
+const client = new Rhbare();
 // Fetch
 const resp = await client.fetch("https://example.com");
 // Create websocket

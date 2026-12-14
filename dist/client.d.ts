@@ -19,15 +19,15 @@ export declare class RHmuxConnection {
     worker: WorkerConnection;
     constructor(worker?: string | Promise<MessagePort> | MessagePort);
     getTransport(): Promise<string>;
-    setTransport(path: string, options: any[], transferables?: Transferable[]): Promise<void>;
+    setRhTransport(path: string, options: any[], transferables?: Transferable[]): Promise<void>;
     setManualTransport(functionBody: string, options: any[], transferables?: Transferable[]): Promise<void>;
     setRemoteTransport(transport: BareTransport, name: string): Promise<void>;
     getInnerPort(): MessagePort | Promise<MessagePort>;
 }
-export declare class BareClient {
+export declare class Rhbare {
     worker: WorkerConnection;
     /**
-     * Create a BareClient. Calls to fetch and connect will wait for an implementation to be ready.
+     * Create a Rhbare. Calls to fetch and connect will wait for an implementation to be ready.
      */
     constructor(worker?: string | Promise<MessagePort> | MessagePort);
     createWebSocket(remote: string | URL, protocols?: string | string[] | undefined, __deprecated_donotuse_websocket?: any, requestHeaders?: BareHeaders): BareWebSocket;
